@@ -41,6 +41,7 @@ tests/
   shared/                  — suites that run against every site
     homepage.spec.js
     auth.spec.js
+    forms.spec.js
     navigation.spec.js
   sites/
     example/               — site-specific tests for "example"
