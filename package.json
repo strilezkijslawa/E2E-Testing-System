@@ -1,0 +1,17 @@
+{
+  "name": "universal-e2e-testing",
+  "version": "1.0.0",
+  "description": "Universal E2E testing system with Playwright and Claude AI",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:site": "playwright test",
+    "report": "playwright show-report",
+    "install:browsers": "playwright install --with-deps chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.45.0"
+  }
+}

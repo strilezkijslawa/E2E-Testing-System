@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"],
+      "env": {}
+    }
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npx playwright*)",
+      "Bash(npm install*)",
+      "Bash(npm run*)",
+      "Bash(node *)",
+      "Bash(ls *)",
+      "Bash(cat *)"
+    ]
+  }
+}
