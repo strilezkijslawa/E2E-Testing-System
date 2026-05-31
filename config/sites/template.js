@@ -42,6 +42,40 @@ module.exports = {
 
   loginPath: '/login',
 
+  // List of forms to verify in the shared forms suite.
+  // Set to null (or omit) to skip all form checks for this site.
+  forms: [
+    {
+      formId: '#contact-form',           // CSS selector that identifies the <form> element
+      route: '/contact',                 // page route where the form is rendered
+      submit: 'button[type="submit"]',   // submit button selector (scoped inside the form)
+      fields: [                          // selectors checked for visibility inside the form
+        'input[name="name"]',
+        'input[name="email"]',
+        'textarea[name="message"]',
+      ],
+
+      // Submit with these values (empty object = submit blank) and assert error indicator appears.
+      // Set to null to skip error-checking for this form.
+      errorCheck: {
+        fill: {},                        // field-selector → value map; {} submits without filling
+        indicator: '.form-error',        // selector expected visible after invalid submit
+      },
+
+      // Fill with valid data, submit, and assert success indicator or URL change.
+      // Set to null to skip success-checking for this form.
+      successCheck: {
+        fill: {
+          'input[name="name"]': 'Test User',
+          'input[name="email"]': 'test@example.com',
+          'textarea[name="message"]': 'Automated test submission.',
+        },
+        indicator: '.form-success',      // selector expected visible after success; null if using urlPattern
+        urlPattern: null,                // string/regex matched against URL after submit; null if using indicator
+      },
+    },
+  ],
+
   selectors: {
     navMenu: 'nav',
     pageHeading: 'h1',

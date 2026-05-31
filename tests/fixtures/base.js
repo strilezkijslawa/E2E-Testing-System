@@ -21,6 +21,7 @@ const test = base.extend({
       auth: envConfig.auth || {},
       expectedTitle: envConfig.expectedTitle || null,
       loginPath: site.loginPath || null,
+      forms: site.forms || null,
       selectors: {
         navMenu: 'nav',
         pageHeading: 'h1',
